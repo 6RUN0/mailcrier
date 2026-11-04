@@ -2,7 +2,7 @@ module github.com/6RUN0/mailcrier
 
 go 1.27.0
 
-toolchain go1.27.2
+toolchain go1.27.3
 
 require (
 	github.com/nicholas-fedor/shoutrrr v0.21.1
