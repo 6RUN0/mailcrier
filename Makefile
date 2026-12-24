@@ -84,9 +84,9 @@ SMOKE_TESTS := TestSmokeSetgid TestSmokeRuntime TestSmokeLifecycle TestSmokeUpgr
 # The upgrade tests install the packages of this release first, on /previous;
 # smoke-previous fetches them on the host, the containers have no network.
 # TestSmokePrevious keeps it the newest release, docs/releasing.md bumps it.
-SMOKE_PREVIOUS := v0.1.0-rc6
+SMOKE_PREVIOUS := v0.1.0-rc7
 # sha256 of checksums.txt of that release
-SMOKE_PREVIOUS_SUMS := 0f95d4a16cbca952b37c6127b90a5c39a5294f7a2692d86eb4676e996bf34102
+SMOKE_PREVIOUS_SUMS := 85e8b8156922633db5712cab25e7ee0ca62f6d4b9d73dd1fafce732271959477
 SMOKE_PREVIOUS_DIR := $(E2E_DIR)/previous/$(SMOKE_PREVIOUS)-$(SMOKE_PREVIOUS_SUMS)
 SMOKE_PREVIOUS_URL := https://github.com/6RUN0/mailcrier/releases/download/$(SMOKE_PREVIOUS)
 SMOKE_PREVIOUS_FILES := $(foreach format,deb rpm apk,mailcrier_$(SMOKE_PREVIOUS:v%=%)_linux_amd64.$(format))
