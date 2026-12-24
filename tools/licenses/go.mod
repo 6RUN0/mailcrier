@@ -2,6 +2,8 @@ module github.com/6RUN0/mailcrier/tools/licenses
 
 go 1.27.0
 
+toolchain go1.27.5
+
 tool github.com/google/go-licenses/v2
 
 require (

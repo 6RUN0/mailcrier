@@ -11,7 +11,7 @@ url_file = "/etc/mailcrier.d/bus.url"   # URL сервиса, gotify://host/toke
 ```
 
 Цель этого типа отправляет одно сообщение через сервис библиотеки
-shoutrrr (github.com/nicholas-fedor/shoutrrr v0.21.1), который выбирается
+shoutrrr (github.com/nicholas-fedor/shoutrrr v0.28.0), который выбирается
 по схеме URL: `gotify`, `matrix`, `teams`, `pushover`, `smtp`, `generic`
 и другие из её документации. Текст - текст простого шаблона (тема, хост,
 отправитель, тело), без файлов и без заголовка; своего лимита длины у

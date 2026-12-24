@@ -800,7 +800,7 @@ var exampleFiles = fstest.MapFS{
 	"etc/mailcrier.d/discord.url":    {Data: []byte("https://discord.com/api/webhooks/123/REPLACE-ME\n")},
 	"etc/mailcrier.d/mattermost.url": {Data: []byte("https://mattermost.example.org/hooks/REPLACE-ME\n")},
 	"etc/mailcrier.d/ntfy.url":       {Data: []byte("https://ntfy.sh/REPLACE-ME\n")},
-	"etc/mailcrier.d/gotify.url":     {Data: []byte("gotify://gotify.example.org/REPLACE-ME\n")},
+	"etc/mailcrier.d/gotify.url":     {Data: []byte("gotify://gotify.example.org/A-REPLACE-ME-00\n")},
 	"etc/mailcrier.d/api.tmpl":       {Data: []byte(`{"title": {{ toJson .Subject }}, "host": {{ toJson .Hostname }},` + "\n" + ` "from": {{ toJson .From.Addr }}, "text": {{ toJson (.Body | head 50) }}}` + "\n")},
 	"run/secrets/telegram_token":     {Data: []byte("123456:REPLACE-ME\n")},
 	"usr/local/bin/mailcrier-hook":   {Data: []byte("#!/bin/sh\n"), Mode: 0o755},

@@ -37,10 +37,12 @@ channel = "#alerts"                          # имя или ID канала
 1. На странице приложений, <https://api.slack.com/apps?new_app=1>,
    нажмите **Create an app**, выберите **Blank app** и **Continue**,
    введите **App Name**, выберите **Workspace** и нажмите **Create**.
+
 2. В **OAuth & Permissions**, в разделе **Scopes**, **Bot Token Scopes**,
    нажмите **Add an OAuth Scope** и добавьте `chat:write` для текста и
    `files:write` для вложений. Других методов mailcrier не вызывает, и
    других прав ему не нужно.
+
 3. Вверху **OAuth & Permissions** нажмите **Install to Workspace**, затем
    **Allow**. Токен, `xoxb-...`, появляется в разделе **OAuth Tokens** и
    кладётся в файл, который читают только root и группа `mailcrier`, как
@@ -53,11 +55,14 @@ channel = "#alerts"                          # имя или ID канала
 
    Право, добавленное после установки, действует, когда приложение
    переустановлено: **Reinstall to Workspace** на странице **Install App**.
+
 4. В канале отправьте `/invite @<app name>`: боту вне канала Slack
    отвечает `not_in_channel`.
+
 5. Задайте в `channel` имя канала, `#alerts`, или его ID: `C`, за которой
    идут буквы и цифры. ID не меняется, когда канал переименован или
    сделан приватным (<https://docs.slack.dev/faq>), имя меняется.
+
 6. Проверьте командой `mailcrier --probe -- <target name>`. Отклонённый
    вызов Slack отвечает статусом 200 и кодом ошибки, поэтому в строке нет
    `status`, а код стоит в `err`, например

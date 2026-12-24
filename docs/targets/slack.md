@@ -35,10 +35,12 @@ reference of `chat.postMessage`
 1. On the apps page, <https://api.slack.com/apps?new_app=1>, click
    **Create an app**, choose **Blank app** and **Continue**, enter the
    **App Name**, pick the **Workspace** and click **Create**.
+
 2. In **OAuth & Permissions**, under **Scopes**, **Bot Token Scopes**,
    click **Add an OAuth Scope** and add `chat:write`, for the text, and
    `files:write`, for the attachments. mailcrier calls no other method and
    needs no other scope.
+
 3. At the top of **OAuth & Permissions** click **Install to Workspace**,
    then **Allow**. The token, `xoxb-...`, appears under **OAuth Tokens**
    and goes into a file only root and the group `mailcrier` read, as the
@@ -51,12 +53,15 @@ reference of `chat.postMessage`
 
    A scope added after the install takes effect once the app is
    reinstalled: **Reinstall to Workspace** on the **Install App** page.
+
 4. In the channel, send `/invite @<app name>`: Slack answers
    `not_in_channel` to a bot outside the channel.
+
 5. Set `channel` to the name of the channel, `#alerts`, or to its ID, `C`
    followed by letters and digits. The ID stays the same when the
    channel is renamed or turned private
    (<https://docs.slack.dev/faq>), a name does not.
+
 6. Check with `mailcrier --probe -- <target name>`. Slack answers a
    rejected call with status 200 and an error code, so the line has no
    `status` and the code is the `err`, such as

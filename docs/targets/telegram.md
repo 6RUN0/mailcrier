@@ -36,6 +36,7 @@ with access to `api.telegram.org`.
    It replies with the token, such as `123456:ABC-...`, which goes into
    `/etc/mailcrier.d/telegram.token` as in the
    [quick start](../../README.md#quick-start).
+
 2. Let the bot into the chat:
    - a private chat: open the bot and send it `/start`; a bot cannot
      write first (`bot can't initiate conversation with a user`);
@@ -44,6 +45,7 @@ with access to `api.telegram.org`.
    - a channel: add the bot as an administrator that may post, then post
      a message in the channel. A public channel also takes its username,
      `chat_id = "@channel"`, without this step.
+
 3. Read the updates the bot received; the token stays out of the shell
    history:
 
@@ -56,6 +58,7 @@ with access to `api.telegram.org`.
    supergroup or a channel. An empty `"result":[]` means that no update
    arrived yet, or that a webhook is set for the bot, which `getUpdates`
    does not serve.
+
 4. Set `chat_id` to that number and check it with
    `mailcrier --probe -- <target name>`: `class=perm status=400` names the
    reason Telegram gave, such as `chat not found`.

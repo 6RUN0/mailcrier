@@ -1,4 +1,4 @@
-FROM debian:trixie@sha256:9cc080028c43b27d2074d63a5f9caf7166d731494965616c1a6d2827a004585c AS plain
+FROM debian:trixie@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c AS plain
 
 # cron and at recommend an MTA; without --no-install-recommends exim4 comes
 # along, and the Conflicts of the package keeps it from installing offline.

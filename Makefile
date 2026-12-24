@@ -112,10 +112,10 @@ SMOKE_SYSTEMD_FLAGS ?=
 SELINUX_DISTROS := rocky9 rocky10
 SELINUX_DIR := $(E2E_DIR)/selinux
 SELINUX_IMAGE := mailcrier-selinux
-SELINUX_URL_rocky9 := https://dl.rockylinux.org/pub/rocky/9.8/images/x86_64/Rocky-9-GenericCloud-Base-9.8-20260525.0.x86_64.qcow2
-SELINUX_SUM_rocky9 := 92c206cc6f790c61583247eefe87890f8828420662c17cacf247cec78ab4eec8
-SELINUX_URL_rocky10 := https://dl.rockylinux.org/pub/rocky/10.2/images/x86_64/Rocky-10-GenericCloud-Base-10.2-20260525.0.x86_64.qcow2
-SELINUX_SUM_rocky10 := 9fc9e9ff16888bb68ac39b0392e25c9c92684d50c85f1cce6ab549363bbc4b48
+SELINUX_URL_rocky9 := https://dl.rockylinux.org/pub/rocky/9.9/images/x86_64/Rocky-9-GenericCloud-Base-9.9-20261112.0.x86_64.qcow2
+SELINUX_SUM_rocky9 := 4f88f4209de50813d8054ab97309e7169a580206a0c4ea04f375d36c4846d50e
+SELINUX_URL_rocky10 := https://dl.rockylinux.org/pub/rocky/10.3/images/x86_64/Rocky-10-GenericCloud-Base-10.3-20261112.0.x86_64.qcow2
+SELINUX_SUM_rocky10 := 68eae06d402c8b19e7dca06e85bdc43a3476089afa3ee20d93d0d43cf9871e9e
 
 # contract runs the TestContract* tests of internal/app against real ntfy
 # and Mattermost servers, the images in testdata/contract/<server>, each on

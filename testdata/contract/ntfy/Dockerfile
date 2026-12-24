@@ -1,4 +1,4 @@
-FROM binwiederhier/ntfy:v2.28.0@sha256:6ef4b819f722fccdc036af611c4774cfdc2de821ab74fdd48bbf4c9d6f8973da
+FROM binwiederhier/ntfy:v2.39.0@sha256:0d9454429e6ae94723076da75068319e9ad6a9a0d1a4cf73004ba9f21a48e16d
 
 # Without an attachment cache ntfy refuses a PUT of a file, and without a
 # base URL it refuses to start with one; the host name only prefixes the

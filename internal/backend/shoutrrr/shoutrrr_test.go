@@ -173,15 +173,15 @@ func TestSendStopsAtDeadline(t *testing.T) {
 
 // TestNewRejectsURL pins that a URL shoutrrr cannot use fails with the
 // configuration, naming the scheme and the cause of the library but not
-// the URL nor the token, which the library quotes.
+// the URL nor the token.
 func TestNewRejectsURL(t *testing.T) {
 	for url, want := range map[string]string{
 		"nosuch://SECRET-TOKEN@example.org":     `unknown shoutrrr service "nosuch"`,
-		"telegram://SECRET-TOKEN@telegram?x=%%": `URL rejected by shoutrrr service "telegram": telegram: invalid telegram token: ***:`,
-		"telegram://ab@telegram":                `URL rejected by shoutrrr service "telegram": telegram: invalid telegram token: ***:`,
+		"telegram://SECRET-TOKEN@telegram?x=%%": `URL rejected by shoutrrr service "telegram": telegram: invalid telegram token`,
+		"telegram://ab@telegram":                `URL rejected by shoutrrr service "telegram": telegram: invalid telegram token`,
 	} {
 		_, err := New(Options{URL: url, Client: &http.Client{}})
-		if err == nil || !strings.HasPrefix(err.Error(), want) || strings.Contains(err.Error(), "SECRET") || strings.Contains(err.Error(), "ab:") {
+		if err == nil || err.Error() != want {
 			t.Errorf("New(%s) error = %v, want %s", url, err, want)
 		}
 	}
@@ -203,7 +203,11 @@ func TestSendWaitsForAbandonedSend(t *testing.T) {
 	}))
 	defer server.Close()
 	defer releaseOnce.Do(func() { close(release) })
-	sender, err := New(Options{URL: genericURL(server, "/hook"), Client: server.Client()})
+	// The generic service honours cancellation. Simulate a transport that does not.
+	client := &http.Client{Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
+		return http.DefaultTransport.RoundTrip(req.WithContext(context.WithoutCancel(req.Context())))
+	})}
+	sender, err := New(Options{URL: genericURL(server, "/hook"), Client: client})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -30,6 +30,7 @@ and the reference of Execute Webhook
    **Create Webhook**; this needs the permission to manage webhooks
    (`MANAGE_WEBHOOKS`). Pick the text channel in the drop-down menu and
    name the webhook: messages show the name as their author.
+
 2. Click **Copy Webhook URL**. The URL,
    `https://discord.com/api/webhooks/<id>/<token>`, is the only
    credential: anyone who has it can post into the channel. It goes into
@@ -46,6 +47,7 @@ and the reference of Execute Webhook
    channel takes a webhook message only with `thread_id` or with
    `thread_name`, which creates a thread; mailcrier sends no
    `thread_name`, so a webhook of such a channel needs `thread_id`.
+
 4. Check with `mailcrier --probe -- <target name>`: `class=ok` and the
    probe message in the channel. A deleted webhook or a cut URL gives
    `class=perm` with the HTTP status in `status` and its text in `err`.

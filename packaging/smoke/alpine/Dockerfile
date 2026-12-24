@@ -1,4 +1,4 @@
-FROM alpine:3.24@sha256:294b683cb724975bec92580e1e685676bd4b50bda910ddb8c51d4cabeaec77e6 AS plain
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS plain
 
 # /etc/at.allow of Alpine admits root alone; the at job of a user is part
 # of the test. ssmtp is fetched, not installed: the test installs it to

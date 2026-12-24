@@ -11,7 +11,7 @@ url_file = "/etc/mailcrier.d/bus.url"   # a service URL, gotify://host/token
 ```
 
 A target of this type sends one message through a service of the shoutrrr
-library (github.com/nicholas-fedor/shoutrrr v0.21.1), chosen by the scheme
+library (github.com/nicholas-fedor/shoutrrr v0.28.0), chosen by the scheme
 of the URL: `gotify`, `matrix`, `teams`, `pushover`, `smtp`, `generic` and
 the others its documentation lists. The text is that of the plain template
 (subject, host, sender, body), without files and without a title; there

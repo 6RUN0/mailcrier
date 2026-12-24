@@ -1,1 +1,1 @@
-FROM mattermost/mattermost-preview:11.11.1@sha256:90319a856c49f0aef1000ab473ad76be3a8a97bef196424764638ee132eb61bc
+FROM mattermost/mattermost-preview:12.2.1@sha256:a7cab6d2636d78d757ff1fbc32e9d9a956c39b75960f8dfcf8a17257c728cce7
